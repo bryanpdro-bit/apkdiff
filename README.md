@@ -55,3 +55,5 @@ Report bugs and feature requests via [Issues](https://github.com/bryanpdro-bit/a
 For local operation, clone the repository and run `python -m http.server 8000 --bind 127.0.0.1 --directory web`, then open `http://127.0.0.1:8000`. Test with `node --test web/test.mjs`. GitHub Pages deploys the static browser edition via Actions; the desktop edition remains available.
 
 En español: la herramienta web compara APK sin subirlas ni instalarlas. No garantiza que una aplicación sea segura y no comprueba su firma en el navegador.
+
+The same browser interface is available at the repository's Pages root and under `/web/` on branch-based hosting.

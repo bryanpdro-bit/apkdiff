@@ -24,6 +24,8 @@ jobs:
           mkdir dist
           cp web/index.html web/style.css web/core.mjs web/app.mjs dist/
           cp LICENSE dist/
+          mkdir dist/web
+          sed -e 's|href="style.css"|href="../style.css"|' -e 's|src="app.mjs"|src="../app.mjs"|' web/index.html > dist/web/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
