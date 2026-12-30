@@ -2,7 +2,7 @@
 
 **Know what changed before you update.** — **Descubre qué cambió antes de actualizar.**
 
-APKDiff is a local, open-source Android APK comparison tool for Windows, macOS and Linux. Version **0.1.0** is a desktop application and command-line tool, not an Android app yet. It never installs, runs or uploads the selected APK.
+APKDiff is a local, open-source Android APK comparison tool for Windows, macOS and Linux. Version **0.1.0** introduced a desktop application and command-line tool; v0.2.0 adds a browser edition. A native Android app is not available yet. It never installs, runs or uploads the selected APK.
 
 ## Quick start / Inicio rápido
 
@@ -47,3 +47,11 @@ Tests use synthetic APK-like archives, including a binary manifest, malformed in
 ## Contributing
 
 Report bugs and feature requests via [Issues](https://github.com/bryanpdro-bit/apkdiff/issues). Use synthetic examples, not confidential APKs or signed production artifacts. See [SECURITY.md](SECURITY.md). MIT license.
+
+## Browser edition / Versión web (v0.2.0)
+
+[Open APKDiff in your browser](https://bryanpdro-bit.github.io/apkdiff/). No Python or account needed. Select an APK and optionally a trusted reference; compare manifest declarations and file hashes. APKs are read locally, with a 128 MiB cap per file; the page has no outbound network connections for analysis. Browser support for raw DEFLATE and Web Crypto is required. ZIP64, split APKs and signature verification are **not** supported in the web edition. Use the desktop version and official Android SDK apksigner for signature checks.
+
+For local operation, clone the repository and run `python -m http.server 8000 --bind 127.0.0.1 --directory web`, then open `http://127.0.0.1:8000`. Test with `node --test web/test.mjs`. GitHub Pages deploys the static browser edition via Actions; the desktop edition remains available.
+
+En español: la herramienta web compara APK sin subirlas ni instalarlas. No garantiza que una aplicación sea segura y no comprueba su firma en el navegador.
